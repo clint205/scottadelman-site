@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>embers of saiph: a dark sci-fi text adventure – LunaBeat</title>
+<meta name="description" content="the last of the saiph live because you keep pressing a button. a minimal dark sci-fi text adventure for iPhone, iPad, Mac and Android. free to start.">
+<link rel="canonical" href="https://scottadelman.com/embers-of-saiph/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="embers of saiph: a dark sci-fi text adventure">
+<meta property="og:description" content="the last of the saiph live because you keep pressing a button. find out what it costs.">
+<meta property="og:url" content="https://scottadelman.com/embers-of-saiph/">
+<meta property="og:image" content="https://scottadelman.com/embers-of-saiph/img/share-1024x500.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6848864531">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"embers of saiph","description":"a minimal dark sci-fi text adventure about survival, and about the price of staying alive.","genre":["Interactive fiction","Text adventure","Science fiction"],"gamePlatform":["iOS","iPadOS","macOS","Android"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"LunaBeat","url":"https://lunabeat.com/"},"image":"https://scottadelman.com/embers-of-saiph/img/icon-256.png","url":"https://scottadelman.com/embers-of-saiph/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+@font-face { font-family:"Anonymous Pro"; src:url("fonts/AnonymousPro.woff") format("woff"); font-display:swap; }
+:root {
+  --bg:#000; --ink:#f2f2f2; --dim:#9a9a9a; --faint:#5c5c5c; --line:#222;
+  --ember:#e2543a; --glow:rgba(226,84,58,.35);
+  --mono:"Anonymous Pro", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body { margin:0; color:var(--ink); background:var(--bg); font:17px/1.7 var(--mono); -webkit-font-smoothing:antialiased; }
+a { color:var(--ink); text-decoration-color:var(--faint); text-underline-offset:.2em; }
+a:hover { color:var(--ember); text-decoration-color:var(--ember); }
+a:focus-visible, .store:focus-visible, .shot:focus-visible { outline:2px solid var(--ember); outline-offset:4px; }
+.wrap { max-width:46rem; margin:0 auto; padding:0 20px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:12px; top:12px; background:var(--ink); color:var(--bg); padding:.3rem .6rem; }
+
+/* hero */
+.hero { min-height:92vh; min-height:92svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:1.4rem; padding:4rem 0 3rem; }
+.icon { width:128px; height:128px; border-radius:28px; box-shadow:0 0 60px var(--glow); }
+h1 { font-weight:400; font-size:clamp(2.2rem,8vw,3.6rem); letter-spacing:.04em; line-height:1.1; margin:0; }
+.tag { color:var(--dim); margin:0; letter-spacing:.06em; }
+.ember { display:inline-block; width:.42em; height:.42em; border-radius:50%; background:var(--ember); box-shadow:0 0 14px 4px var(--glow); vertical-align:.12em; margin:0 .5em; animation:flicker 6s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity:1 } 45% { opacity:.7 } 55% { opacity:.95 } 70% { opacity:.8 } }
+@media (prefers-reduced-motion: reduce) { .ember { animation:none; } }
+.stores { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin-top:.6rem; }
+.store { display:inline-flex; flex-direction:column; align-items:flex-start; min-width:13.5rem; padding:.65rem 1.1rem; border:1px solid var(--ink); border-radius:10px; text-decoration:none; line-height:1.25; }
+.store small { color:var(--dim); font-size:.72rem; letter-spacing:.04em; }
+.store span { font-size:1.08rem; }
+.store:hover { border-color:var(--ember); box-shadow:0 0 24px var(--glow); }
+.free { color:var(--dim); font-size:.85rem; margin:0; }
+
+/* story */
+section { padding:3.5rem 0; border-top:1px solid var(--line); }
+h2 { font-weight:400; font-size:.9rem; letter-spacing:.18em; color:var(--ember); margin:0 0 1.6rem; }
+.story p { margin:0 0 1.2rem; }
+.story .beat { color:var(--dim); }
+ul.list { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+ul.list li { padding-left:1.6rem; position:relative; }
+ul.list li::before { content:">"; position:absolute; left:0; color:var(--ember); }
+
+/* shots */
+.shots { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 18px; margin:0 -20px; scrollbar-color:var(--faint) transparent; }
+.shot { flex:0 0 auto; width:min(62vw,230px); scroll-snap-align:center; margin:0; }
+.shot img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
+.shot figcaption { color:var(--faint); font-size:.78rem; margin-top:.4rem; text-align:center; }
+@media (min-width:60rem) { .shots { margin:0 calc(23rem - 50vw); padding-left:calc(50vw - 23rem + 20px); } }
+
+/* facts */
+dl.facts { display:grid; grid-template-columns:max-content 1fr; gap:.45rem 1.4rem; margin:0; }
+dl.facts dt { color:var(--dim); }
+dl.facts dd { margin:0; }
+@media (max-width:34rem) { dl.facts { grid-template-columns:1fr; gap:0; } dl.facts dd { margin-bottom:.6rem; } }
+.note { color:var(--dim); }
+
+footer { border-top:1px solid var(--line); padding:2.5rem 0 3.5rem; color:var(--faint); font-size:.85rem; display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+footer a { color:var(--dim); }
+</style>
+</head>
+<body>
+<a class="skip" href="#story">skip to the story</a>
+
+<header class="wrap hero">
+  <img class="icon" src="img/icon-256.png" width="128" height="128" alt="embers of saiph icon: a red ember on black">
+  <h1>embers of saiph</h1>
+  <p class="tag">dark sci-fi text adventure<span class="ember" aria-hidden="true"></span>a dark tale</p>
+  <div class="stores">
+    <a class="store" href="https://apps.apple.com/app/id6848864531"><small>download on the</small><span>App Store</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.lunabeat.embersofsaiph"><small>get it on</small><span>Google Play</span></a>
+  </div>
+  <p class="free">free to start. iPhone, iPad, Mac and Android.</p>
+</header>
+
+<main>
+<section id="story" class="wrap story">
+  <h2>the story</h2>
+  <p>the war goes on, but the saiph have already lost it. the pollux rule the galaxy now.</p>
+  <p>what is left of your people lives in a single machine room, kept alive by a machine that must be reset before its time runs out. you are the last ensign. you press reset. you wait. you press it again.</p>
+  <p class="beat">then a signal comes out of the dark.</p>
+  <p>embers of saiph is a short, minimal sci-fi text adventure about survival, and about the price of staying alive. it is played in white text on black, one quiet line at a time.</p>
+</section>
+
+<section class="wrap" aria-labelledby="shots-h">
+  <h2 id="shots-h">screens</h2>
+  <div class="shots" tabindex="0" aria-label="screenshots, scroll sideways">
+    <figure class="shot"><picture><source srcset="img/01-base-intro.webp" type="image/webp"><img src="img/01-base-intro.jpg" width="540" height="1080" loading="lazy" alt="the machine room, where the last of the saiph wait for the reset"></picture><figcaption>the machine room</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/02-map-uncover.webp" type="image/webp"><img src="img/02-map-uncover.jpg" width="540" height="1080" loading="lazy" alt="the star map, uncovered one star at a time"></picture><figcaption>the map</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/03-system-flight-star.webp" type="image/webp"><img src="img/03-system-flight-star.jpg" width="540" height="1080" loading="lazy" alt="flying through a star system"></picture><figcaption>a star system</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/04-planet-mining.webp" type="image/webp"><img src="img/04-planet-mining.jpg" width="540" height="1080" loading="lazy" alt="mining ore on a planet"></picture><figcaption>mining</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/05-battle-hunter.webp" type="image/webp"><img src="img/05-battle-hunter.jpg" width="540" height="1080" loading="lazy" alt="a fight with a pollux hunter"></picture><figcaption>a pollux hunter</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/06-talk-solek.webp" type="image/webp"><img src="img/06-talk-solek.jpg" width="540" height="1080" loading="lazy" alt="talking with solek"></picture><figcaption>solek</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/07-shipyard.webp" type="image/webp"><img src="img/07-shipyard.jpg" width="540" height="1080" loading="lazy" alt="the shipyard, where the ship is upgraded"></picture><figcaption>the shipyard</figcaption></figure>
+    <figure class="shot"><picture><source srcset="img/08-log.webp" type="image/webp"><img src="img/08-log.jpg" width="540" height="1080" loading="lazy" alt="a log left by the one who left"></picture><figcaption>a log</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="play-h">
+  <h2 id="play-h">what you do</h2>
+  <ul class="list">
+    <li>fly out into a galaxy you uncover one star at a time</li>
+    <li>scan planets, mine ore and carry home what you find</li>
+    <li>sell your haul and upgrade your ship's laser, tanks and hold</li>
+    <li>fight off pollux patrols with lasers, missiles and pulse charges</li>
+    <li>meet the few who are still out there, and learn what the machine really runs on</li>
+    <li>find the logs of the one who left, and places out in the dark that no one else remembers</li>
+    <li>when it ends, begin again, in a new galaxy, harder than the last</li>
+  </ul>
+  <p style="margin-top:1.6rem">every trip is a race against the clock. when it runs out, the loop takes you back to the last time you pressed reset, and everything since is gone. bring it home, or lose it.</p>
+  <p class="note">more than one ending. one choice. no ads, no tracking, nothing collected.</p>
+</section>
+
+<section class="wrap" aria-labelledby="facts-h">
+  <h2 id="facts-h">at a glance</h2>
+  <dl class="facts">
+    <dt>price</dt><dd>free to start. one $2.99 in-app purchase unlocks the full game: deep space, the scientist, the pollux station and every ending. no ads, no subscriptions.</dd>
+    <dt>platforms</dt><dd>iPhone, iPad, Mac (Apple silicon) and Android</dd>
+    <dt>languages</dt><dd>17: English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian, Indonesian, Vietnamese, Simplified and Traditional Chinese, Japanese and Korean</dd>
+    <dt>accessibility</dt><dd>text up to 200%, a dark interface throughout, and nothing shown by colour alone</dd>
+    <dt>privacy</dt><dd>nothing is collected. your save stays on your device. <a href="privacy/">privacy policy</a></dd>
+    <dt>made by</dt><dd><a href="https://lunabeat.com/">LunaBeat</a> (Scott Adelman Apps Inc.)</dd>
+  </dl>
+</section>
+
+<section class="wrap" aria-labelledby="credit-h">
+  <h2 id="credit-h">for fans of a dark room</h2>
+  <p>embers of saiph was inspired by <em>A Dark Room</em> and <em>The Ensign</em> by Doublespeak Games. if you loved the slow unfolding of those games, this one was made for you.</p>
+</section>
+
+<section class="wrap" aria-labelledby="press-h">
+  <h2 id="press-h">press</h2>
+  <p>screenshots, the icon and a fact sheet are in the <a href="press/">press kit</a>. for review copies and questions, write to <a href="mailto:luna@lunabeat.com">luna@lunabeat.com</a>.</p>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>&copy; 2026 LunaBeat</span>
+  <a href="privacy/">privacy</a>
+  <a href="press/">press kit</a>
+  <a href="mailto:luna@lunabeat.com">contact</a>
+  <span>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</span>
+</footer>
+</body>
+</html>
